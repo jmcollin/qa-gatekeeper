@@ -277,8 +277,10 @@ Phase 3: copy the fenced block in `assets/chat-phase3.md`. Tag alone on line 1. 
 - `/qa-gatekeeper 123`: gate on PR 123, DB checks OFF.
 - `/qa-gatekeeper feat/PROJ-123-checkout db-checks`: gate on a branch, with `SELECT`-only DB checks.
 - `/qa-gatekeeper 123 fast`: fast hint, ignored if the diff hits the veto list.
+- A request in prose maps to the same arguments: "can PR 123 ship?", "QA feat/PROJ-123 with DB checks".
+- Output (`assets/chat-phase3.md`): `<decision>GO WITH RISKS</decision>`, then `**GO WITH RISKS** — PR 123 — a1b2c3d — FULL`, impact, `Blockers`, `PM must`, `Rollback`, detail under the `---` cut.
 
-Output shapes: `assets/example-good.md` (blocked run, QA Note) and `assets/example-bad.md` (shapes to avoid). The templates are enough for a normal run: open an example only when a template leaves the shape unclear, never by default, since each one costs context on every later turn. Never copy their facts into a real report.
+Output shapes: `assets/example-good.md` (blocked run, QA Note), `assets/example-bad.md` (to avoid). Open one only when a template leaves the shape unclear, never by default. Never copy their facts into a real report.
 
 ## Limitations
 
