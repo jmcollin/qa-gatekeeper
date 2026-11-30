@@ -40,7 +40,7 @@ Working trace, not the chat grid:
 - `title`: `<Area>: <behaviour checked>`, in English, e.g. `PDP Delivery & returns: Product with Free returns = NO shows no returns badge`.
 - Preconditions, steps and expected: in English too, numbered steps, env URL in step 1. They are copied into the QA Note as written.
 - Cover the AC first, then regressions, then out-of-scope guards (`the X is not displayed elsewhere`) when the AC fences the scope.
-- An AC step that can only run after the merge is a post-merge check, not a CUJ: conditions and evidence in `SKILL.md`, section Post-merge checks. Its behaviour still gets a pre-merge CUJ.
+- An AC step that can only run after the merge is a post-merge check when it meets the three conditions of section Post-merge checks below, a CUJ otherwise. Its behaviour still gets a pre-merge CUJ.
 
 Evidence is specific: `HTTP 200 + cart JSON has X`, `no console error on checkout`, `mail subject/body/link`, `SELECT order state`. Do not demand console+network+UI on a non-UI CUJ.
 
@@ -48,7 +48,23 @@ Under the cut, one line:
 
 `- CUJ-01 · P0 · owner account · SSO login, no loop, external return_to neutralized. Evidence: network chain, console.`
 
-Post-merge checks, working trace:
+### Post-merge checks
+
+Some AC steps can only run once the PR is merged: they target an env that gets the change only from the base branch or a release. Classify them here, before the first CUJ runs. A step is a post-merge check only when all three hold. Write the evidence of each in the working trace:
+
+1. The PR is not merged yet.
+2. The AC names that env (preprod, production) or that moment (`after merge`, `before the prod tag`). A step that also names a pre-merge env is split: that part is a CUJ.
+3. The deploy config (CD workflow, helm values, environments file), read at the base branch, shows that env is deployed from the base branch or a release tag, never from a PR. The PR changes that config, or it cannot be read → the step stays a CUJ, at its Phase 1 priority, under the normal status rules.
+
+Then:
+
+- Its behaviour gets a pre-merge CUJ on an env that has the change (integration, QA): same steps and expected, same priority as the AC step and at least P1. That CUJ's status drives the decision through the table, like any CUJ.
+- The post-merge check has no status token and never changes the decision. This skill never runs it. It is never listed under `Not verified`.
+- It is listed on the `After merge` line of the chat (check, env, owner), and with steps, expected, env URL and owner in the PR comment and, when the ticket gets a QA Note, in the note. With `GO`, `PM must` is the merge and does not repeat it.
+- Once Phase 1 is written, nothing moves a step between CUJ and post-merge check: not a result, not a user reply, not an env that is behind. A CUJ `BLOCKED` by `env behind` on an integration env stays a CUJ.
+- A post-merge check that fails after the merge is a new defect on the merged SHA, outside this run.
+
+Working trace:
 
 `ticket | title | env URL | steps | expected | owner | AC wording | deploy evidence (file at base ref) | covering CUJ`
 

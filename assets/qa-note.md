@@ -23,7 +23,7 @@ Copy the content of the fence, without the fence lines. `[[ … ]]` is a choice:
 ```markdown
 ## **[[ <PROJECT LABEL> | ]]TEST #<n> | <GO|NO-GO|GO WITH RISKS>**
 
-### **TESTING ENVIRONMENT: <INTEGRATION (<env name>) 🌐|QA 🌐|PREPROD 🌐|LOCAL 🖥️>**
+### **TESTING ENVIRONMENT: <INTEGRATION (<env name>) 🌐|QA 🌐|PREPROD 🌐|LOCAL 🖥>**
 
 <environment URL>
 
@@ -79,7 +79,7 @@ _<PR <id> · <short sha> · FAST|FULL · accounts by role label (never credentia
 ---
 
 [[ only when this ticket has post-merge checks:
-### **⏭️ AFTER MERGE**
+### **⏭ AFTER MERGE**
 
 **<Area>: <behaviour checked>**
 

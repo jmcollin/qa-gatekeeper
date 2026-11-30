@@ -66,7 +66,7 @@ Summary: <summary per assets/qa-note.md>
 - `UNKNOWN, not accepted` only appears with `NO-GO` (decision table in `SKILL.md`). A known rollback needs no acceptance.
 - The `Blockers` heading always prints, `Nothing blocking` included: the PM scans for it.
 - `GO` always has `Nothing blocking`. A `GO` with a Blockers line is a contradiction: re-read the decision table.
-- The `After merge` line is not a blocker, not a residual risk, and not a `Not verified` item. It fits with any decision, `GO` included (`SKILL.md`, section Post-merge checks).
+- The `After merge` line is not a blocker, not a residual risk, and not a `Not verified` item. It fits with any decision, `GO` included (`references/phase-1.md`, section Post-merge checks). With `GO`, `PM must` is the merge and does not repeat it.
 - Translate the prose to the user's language. Tokens stay in English. The QA Note drafts stay in English entirely.
 - The `create QA note <KEY>` line is the action, not a question after evidence. Nothing is written to Jira until that reply arrives (section QA Note in `SKILL.md`). In `DRAFT ONLY` mode there is no action: nothing is ever written.
 - Do not print this Rules section.

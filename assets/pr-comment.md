@@ -85,7 +85,7 @@ Copy the content of the fence, without the fence lines. `[[ … ]]` is a choice:
 ---
 
 [[ only when the run has post-merge checks:
-### ⏭️ After merge
+### ⏭ After merge
 
 **<Area>: <behaviour checked>** on <env URL>. Owner: <name, or the requester>
 1. <step>

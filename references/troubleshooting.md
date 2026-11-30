@@ -4,7 +4,7 @@ Read this when a tool errors, an env does not answer, or a result looks stale. S
 
 Each entry is a diagnostic: symptom, check, what it means. None of them is a verdict. A point you drop or downgrade because of an entry still goes under `Known decisions applied`, with its source and the SHA you re-checked it on (`SKILL.md`, section Prior knowledge).
 
-Hosts come from `.claude/rules/environments.md` or from the user. Never from this file.
+Hosts come from the project's environments rule file or from the user. Never from this file.
 
 ## Env does not answer
 
@@ -44,8 +44,10 @@ Meaning: if it is not, a journey that needs them cannot be proven there: `BLOCKE
 **chrome-devtools `get_css_styles` fails with `longhandValues.intersection is not a function`.**
 Seen 2026-10-07 with chrome-devtools-mcp pinned in a project `.mcp.json`. Read the rules with `evaluate_script` instead (`getComputedStyle`, `document.styleSheets`). The tool is not `MISSING`: the CUJ runs.
 
-**chrome-devtools tools are absent.**
-See `SKILL.md`, section Preflight, "How to connect". A `chrome-devtools` server set at local scope wins over the project one in `.mcp.json`.
+**A required tool is absent (`MISSING`). How to connect:**
+- Chrome DevTools: `.mcp.json` entry `chrome-devtools` → `/mcp` reconnect. Needs Node 20.19+ and Chrome. A `chrome-devtools` server set at local scope wins over the project one in `.mcp.json`.
+- Figma / Gmail / Jira (optional): claude.ai → Settings → Connectors, then `/mcp` auth.
+- GitHub: `gh auth login`.
 
 **Login fails on a test account that the user says is valid.**
 Check whether the app delegates login to an SSO / OAuth provider. Accounts managed by the provider often have no local password, so a legacy email + password form rejects them. Use the SSO entry point.

@@ -1,6 +1,6 @@
 ---
 name: qa-gatekeeper
-description: Evidence-based GO / NO-GO release gate for one PR or branch. Not for implementing the feature.
+description: Use when a PR or branch needs an evidence-based GO / NO-GO release gate. Not for implementing the feature.
 disable-model-invocation: true
 argument-hint: <PR or branch> [db-checks]
 metadata:
@@ -12,15 +12,13 @@ metadata:
 
 Decide, with evidence, whether the given PR or branch can ship. Not a site tour.
 
-Deployment context: stay inside what the project actually runs (single-tenant, single-store, one region…). Do not invent CUJs, accounts, or gaps for setups it does not run.
-
 The PR or branch is in `$ARGUMENTS`. If it is empty, ask for one, then continue with whatever GitHub already gives you.
 
 The product manager reads the chat. They do not open an artifact. The chat is the decision surface. A file is an annex, and only if they ask.
 
 Write the chat in the user's language. Templates in `assets/` are English: translate their prose (`NO VERDICT YET`, `Decide`, `Blockers`, …), but keep every token in English (`PASS`, `FAIL`, `BLOCKED`, `SKIPPED`, `GO`, `NO-GO`, `GO WITH RISKS`, `FAST`, `FULL`, CI tokens, the `<decision>` tag).
 
-Copy the *content* of a template's fenced block, without the ```` ``` ```` fence lines. Print it as plain chat text, not inside a code block. Fill facts from this run. Do not copy the example's facts.
+Copy the *content* of a template's fenced block, without its fence lines. Print it as plain chat text, not inside a code block. Fill facts from this run. Do not copy the example's facts.
 
 ## What to load
 
@@ -109,27 +107,17 @@ Rows are not exclusive. The most severe matching row wins: `NO-GO` over `GO WITH
 
 A P2 CUJ `BLOCKED` or `SKIPPED` is a gap listed under `Not verified`, not a decision row. If that CUJ is the only evidence for a stated acceptance criterion, treat it as P1.
 
-A post-merge check (section below) is not a decision row either.
+A post-merge check is not a decision row either.
 
 `GO WITH RISKS` always prints, above the cut: residual risks, owner (a named person, or the requester when none is named), and rollback (path, or `UNKNOWN` plus who accepted it).
 
 ## Post-merge checks
 
-Some AC steps can only run once the PR is merged: they target an env that gets the change only from the base branch or a release. Such a step is a post-merge check, not a CUJ.
+An AC step that can only run once the PR is merged (preprod, production, `before the prod tag`) is a post-merge check only when it meets the three conditions in `references/phase-1.md`, section Post-merge checks. Otherwise it is a CUJ. Classify it in Phase 1 only, before the first CUJ runs.
 
-Classify in Phase 1, before the first CUJ runs. A step is a post-merge check only when all three hold. Write the evidence of each in the working trace:
-
-1. The PR is not merged yet.
-2. The AC names that env (preprod, production) or that moment (`after merge`, `before the prod tag`). A step that also names a pre-merge env is split: that part is a CUJ.
-3. The deploy config (CD workflow, helm values, environments file), read at the base branch, shows that env is deployed from the base branch or a release tag, never from a PR. The PR changes that config, or it cannot be read → the step stays a CUJ, at its Phase 1 priority, under the normal status rules.
-
-Then:
-
-- Its behaviour gets a pre-merge CUJ on an env that has the change (integration, QA): same steps and expected, same priority as the AC step and at least P1. That CUJ's status drives the decision through the table, like any CUJ.
-- The post-merge check has no status token and never changes the decision. This skill never runs it. It is never listed under `Not verified`.
-- It is listed on the `After merge` line of the chat (check, env, owner), and with steps, expected, env URL and owner in the PR comment and, when the ticket gets a QA Note, in the note. With `GO`, `PM must` is the merge and does not repeat it.
-- Once Phase 1 is written, nothing moves a step between CUJ and post-merge check: not a result, not a user reply, not an env that is behind. A CUJ `BLOCKED` by `env behind` on an integration env stays a CUJ.
-- A post-merge check that fails after the merge is a new defect on the merged SHA, outside this run.
+- Its behaviour keeps a pre-merge CUJ (same steps, at least P1), whose status drives the decision.
+- The post-merge check has no status token, never changes the decision, is never run by this skill, and is never listed under `Not verified`.
+- Once Phase 1 is written, nothing moves a step between CUJ and post-merge check: not a result, not a user reply, not an env that is behind.
 
 ## Chat surface
 
@@ -151,13 +139,8 @@ Preflight in the chat is one line naming every `MISSING` tool. `OK` and `SKIPPED
 |---|---|
 | Phase 1 stopped | fenced block in `assets/chat-phase1-blocked.md` |
 | Phase 3 | fenced block in `assets/chat-phase3.md` |
-| Shape to avoid | `assets/example-bad.md` |
-| Shape to copy when blocked | `assets/example-good.md` |
-| QA Note shape to copy / to avoid | `assets/example-good.md` / `assets/example-bad.md`, section QA Note |
 
-The templates are enough for a normal run. Open an example only when the template leaves the shape unclear, and never by default: each one costs context on every later turn.
-
-Do not create an HTML artifact unless the user asks. Do not create `gate-report.md` unless they ask for the annex.
+Do not create an HTML artifact unless the user asks. Do not create the annex file unless they ask for it.
 
 ## QA Note
 
@@ -196,15 +179,11 @@ Every mode: print each draft in full under the chat cut, after `Not verified`: p
 3. If the create fails, do not retry with other fields or another issue type: switch that ticket to `DRAFT ONLY (create failed: <error>)` and say so.
 4. Reply with the key and URL of each note created.
 
-This is the only tracker write the skill makes.
-
 ## PR comment
 
 When the target is a GitHub PR, Phase 3 offers an evidence comment on the PR, whatever the decision and whatever the QA Note mode: one line above the cut (`assets/chat-phase3.md`). Branch without a PR → no line.
 
 Nothing is drafted until a reply asks for it (`post PR comment`, `fais le commentaire sur la PR`), and nothing is posted or edited without the approval described in `assets/pr-comment.md`. Load that file on that reply, or on a reply that asks to update the comment. It holds the shape, the approval, the update-in-place rule and the `gh` commands.
-
-The PR comment is the only GitHub write the skill makes.
 
 ## Prior knowledge
 
@@ -215,7 +194,11 @@ Memories, notes and earlier reports may tell you how to test. They never decide 
 - A cause recalled from memory is a hypothesis. Measure it before writing it as the cause.
 - Prior knowledge never removes a CUJ from the plan.
 
-## Path
+## Instructions
+
+Run order: Path, Preflight, Inputs, Database, then Phases 1 to 3.
+
+### Path
 
 Run a 2-minute GitHub scan first (`gh pr view`, `gh pr diff --name-only`, `gh pr checks`).
 
@@ -239,7 +222,7 @@ Full path otherwise — especially the veto list, hooks, feature flags.
 
 Write the path token in the working notes and on the header line of the PM message (`PR <id> · <sha> · FAST`). Nothing goes above the PM message itself.
 
-## Preflight
+### Preflight
 
 Claude Code MCPs + `gh`. Do not substitute guesses for a missing tool.
 
@@ -249,20 +232,15 @@ Chrome DevTools is required for every planned UI CUJ, P0 through P2. Not require
 
 Record `Tool | Status (OK / MISSING / WAIVED / SKIPPED) | Evidence` in the working trace only. Then `DB checks: ON|OFF` and why (`db-checks`, user request, or default OFF).
 
-If a required tool is MISSING: the PM message asks connect-or-waive, names how to connect, and you keep going on static analysis. Never invent the missing signal. Every planned UI CUJ that needs it is `BLOCKED`, cause `tool missing`, including P2.
+If a required tool is MISSING: the PM message asks connect-or-waive, names how to connect (`references/troubleshooting.md`, section Tools), and you keep going on static analysis. Never invent the missing signal. Every planned UI CUJ that needs it is `BLOCKED`, cause `tool missing`, including P2.
 
-How to connect:
-- Chrome DevTools: `.mcp.json` entry `chrome-devtools` → `/mcp` reconnect. Needs Node 20.19+ and Chrome.
-- Figma / Gmail / Jira (optional): claude.ai → Settings → Connectors, then `/mcp` auth.
-- GitHub: `gh auth login`.
-
-## Inputs
+### Inputs
 
 Pull from GitHub first, and from Jira when it is connected. Ask only for what they cannot provide.
 
 1. PR or branch
 2. Tickets + AC, if any
-3. Env URL + type (integration / QA / preprod). Hosts and the team's shorthand for them are in `.claude/rules/environments.md`. A shorthand that matches several envs: ask which one. If that file is missing, or the env is not in it, ask the user for the URL. Never build a host from a pattern
+3. Env URL + type (integration / QA / preprod). Hosts and the team's shorthand for them are in the project's environments rule file, if it has one. A shorthand that matches several envs: ask which one. If that file is missing, or the env is not in it, ask the user for the URL. Never build a host from a pattern
 4. Minimal account for P0 CUJs
 5. Forbidden data / accounts
 6. In/out of scope, if not obvious
@@ -273,14 +251,14 @@ Pull from GitHub first, and from Jira when it is connected. Ask only for what th
 
 If 3 or 4 is missing: blocked template, one numbered question per gap. Continue static review. Do not invent env or credentials.
 
-## Database
+### Database
 
 OFF by default. ON only with `db-checks` or an explicit user enable.
 
 ON: `SELECT` only. No writes. No DB access: paste proposed SELECTs, wait, do not fabricate rows.
 OFF: no SQL section. Under the cut, `DB state not verified` + risk.
 
-## Phases
+### Phases
 
 Phase 1: read `references/phase-1.md`. Static work now. Notes under the cut, not above the PM message.
 
@@ -293,6 +271,22 @@ Phase 2 gate, only this:
 Phase 2: read `references/phase-2.md` before the first CUJ. Order P0 → P1 → P2. Run every planned CUJ. Before the Phase 3 chat, every row has a status from the list above.
 
 Phase 3: copy the fenced block in `assets/chat-phase3.md`. Tag alone on line 1. Auditor detail under the cut, shape in `references/evidence-table.md`. Then the QA Note drafts (section QA Note), under the cut. The PR comment is drafted only when asked (section PR comment).
+
+## Examples
+
+- `/qa-gatekeeper 123`: gate on PR 123, DB checks OFF.
+- `/qa-gatekeeper feat/PROJ-123-checkout db-checks`: gate on a branch, with `SELECT`-only DB checks.
+- `/qa-gatekeeper 123 fast`: fast hint, ignored if the diff hits the veto list.
+
+Output shapes: `assets/example-good.md` (blocked run, QA Note) and `assets/example-bad.md` (shapes to avoid). The templates are enough for a normal run: open an example only when a template leaves the shape unclear, never by default, since each one costs context on every later turn. Never copy their facts into a real report.
+
+## Limitations
+
+- Stays inside what the project actually runs (single-tenant, single-store, one region…). Do not invent CUJs, accounts, or gaps for setups it does not run.
+- Gates a change, never implements or fixes it.
+- Writes only a QA Note (`JIRA` mode) and the PR comment, each after an approving reply. No env change, DB write, or email.
+- UI CUJs need Chrome DevTools: without it they stay `BLOCKED`.
+- Post-merge checks are listed, never run.
 
 ## Forbidden
 
@@ -309,13 +303,12 @@ Phase 3: copy the fenced block in `assets/chat-phase3.md`. Tag alone on line 1. 
 - Replacing a missing tool with a story
 - A status token outside the list in this file
 - Skipping a planned CUJ without an explicit user reply in this thread
-- A post-merge check without all three conditions of section Post-merge checks, classified after a CUJ ran, run by this skill, or without a pre-merge CUJ for its behaviour
+- A post-merge check without all three conditions of `references/phase-1.md`, classified after a CUJ ran, run by this skill, or without a pre-merge CUJ for its behaviour
 - Direct GET on a payment endpoint in production, preprod, or an unknown env — see `references/phase-2.md`
 - Extra confirmation pause when env URL and P0 account are already known
 - Box-drawing tables, or a table of more than 4 columns, in the PM message
 - A template printed inside a code fence
 - An HTML artifact or annex file the user did not ask for
-- Copying facts from `assets/example-good.md` into a real report
 - Any tracker write other than a QA Note in `JIRA` mode, approved by a reply naming its ticket: no comment, transition, field edit, or link
 - Any GitHub write other than the PR comment (`assets/pr-comment.md`): no review, approval, label, or second QA comment for the same thread
 - Posting the report as a ticket comment instead of a QA Note

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-30
+
+SkillEvaluator Tier 1 and SkillSpector findings. Rules are unchanged, only moved or reworded, except where noted:
+
+- Description starts with "Use when", so harnesses that cut it at ~60 characters still show the trigger.
+- `SKILL.md` under 5000 estimated tokens: the post-merge classification (three conditions, listing rules) moves to `references/phase-1.md`, section Post-merge checks, with a short summary left in `SKILL.md`; "How to connect" moves to `references/troubleshooting.md`, section Tools.
+- New `## Instructions` (Path, Preflight, Inputs, Database, Phases as subsections), `## Examples` (invocations, when to open `example-good.md` / `example-bad.md`) and `## Limitations` (deployment context, writes, Chrome DevTools, post-merge checks). Duplicate "only tracker write" / "only GitHub write" lines dropped: Forbidden still holds them.
+- Removed the invisible VARIATION SELECTOR-16 after `⏭` and `🖥` in `assets/`.
+- SkillSpector rewordings (odd backtick counts, paths outside the skill, a P6 false positive): the fence-lines sentence, the annex file no longer named in `SKILL.md`, the hosts pointer names the project's environments rule file instead of a path, `example-bad.md` says "copy text" instead of "print instructions".
+- "Never copy facts from the examples" moves from Forbidden to Examples. The examples are no longer loaded by default on a blocked run or a QA Note: only when a template leaves the shape unclear.
+- Post-merge wording: a step that can only run after the merge is a post-merge check only when the three conditions hold, a CUJ otherwise. The Phase 3 template now says that with `GO`, `PM must` is the merge.
+
 ## 2026-11-27
 
 - New `references/troubleshooting.md`, loaded when a tool errors, an env does not answer, or a result looks stale: CDN "origin down" pages on non-production envs, deployments scaled to zero, NXDOMAIN after a deploy, CDN cache on unversioned assets, translation caches, non-production envs without production assets, the `get_css_styles` crash, SSO-only test accounts. Diagnostics only: dropping a point still goes through `Known decisions applied`, and scaling an env up or purging a cache needs a reply in the thread.
@@ -26,7 +38,7 @@
 
 - QA Note matches the team's manual QA comment layout. One content, two renderings: the markdown draft printed under the cut (what the user approves) and, in `JIRA` mode, an HTML Jira body (`contentFormat: html`) with info panels for environment, initial conditions and summary, a note panel for TESTS, purple `CASE #n` labels, coloured statuses, an `ACTUAL RESULT` panel per status (success / error / note / warning) and OK cases collapsed under `DETAILS ↴`. The Jira body adds markup, never content.
 - Statuses stay `OK`, `KO`, `BLOCKED`, `TO TEST`, `TO DISCUSS` (no `NOK`); `TO TEST` stays reserved for user-approved skips, a case not run for lack of data is `BLOCKED`.
-- Draft gains a `BRANCH NAME` line and a `LOCAL 🖥️` environment type. `None` is no longer an allowed initial-conditions value.
+- Draft gains a `BRANCH NAME` line and a `LOCAL 🖥` environment type. `None` is no longer an allowed initial-conditions value.
 - KO result condensed: `Severity: P<n>. Reproduced <n/m>.` and `Suspect: <file> (<hypothesis>)`; URL and evidence go in the observation.
 - Optional header prefix `<PROJECT LABEL> | `, only when the user names it in the thread.
 - Fix: `createJiraIssue` takes `issueType`, not `issueTypeName`.

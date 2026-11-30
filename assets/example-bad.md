@@ -9,7 +9,7 @@ Do not:
 - print the full preflight, including SKIPPED tools
 - place the question or the verdict after the evidence
 - put `path#Lxx` above the cut
-- print instructions that sat outside a template fence
+- copy text that sat outside a template fence
 
 Real shape to avoid (shortened):
 
