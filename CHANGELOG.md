@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- PR comment: GitHub linked `CASE #1` and `TEST #2` in posted comments to PR 1 and PR 2. The template now writes `#<span></span>` before the number (header, Summary, case titles), and a rule extends it to any `#` before a digit outside code spans, URLs and link targets. An HTML comment `<!-- -->` would not stop the link in a table cell. The `<n>` lookup reads the three header forms, so comments posted before still count, and an edit in place rewrites the old form. Evals: the draft case starts from two earlier QA comments in the older forms and expects `TEST #<span></span>3`; the update case starts from an old-form comment and expects it converted.
+
 ## 2026-12-04
 
 - Phase 2 runs most UI CUJs in a sub-agent, the CUJ agent (model `sonnet`). Browser output (snapshots, scripts, network lists) stays in the agent: the main session keeps the logins, the orchestration, the checks and the verdict. Measured before the change (7 days to 2026-12-04): QA runs held 65% of the main-session input, with a median context peak of 342k tokens.

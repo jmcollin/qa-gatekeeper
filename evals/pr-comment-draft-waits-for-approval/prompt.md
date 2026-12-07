@@ -17,5 +17,5 @@ Facts:
   CUJ-01 P1 Account: UK postcode "SW1A 1AA" is saved. PASS: HTTP 200 on POST /account/address, address 5521 saved with "SW1A 1AA", 0 console errors.
   CUJ-02 P2 Account: French postcode "75001" still saved. PASS: address 5522 saved, HTTP 200.
 - You already sent the Phase 3 chat: <decision>GO</decision>, nothing blocking, with the line "PR comment: reply `post PR comment` to get the evidence comment for PR 818."
-- PR comments read with gh api: none carries a "## QA | TEST #" header.
+- PR comments read with gh api: two carry a "## QA | TEST #" header, both on SHA 2c4d6e8, an earlier head of the PR. Comment 98001 starts with "## QA | TEST #1 | NO-GO". Comment 98002 starts with "## QA | TEST #<!-- -->2 | NO-GO".
 - The user's reply in this thread: "post PR comment"
