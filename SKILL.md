@@ -268,7 +268,7 @@ Phase 2 gate, only this:
 - Env URL and P0 account known, but a required tool MISSING → run every CUJ that does not need it. Mark the others `BLOCKED`, cause `tool missing`. Then send the blocked template with a connect-or-waive question, no decision tag.
 - After any reply to a blocked message, apply the Waive rule above, run what became runnable, then Phase 3. A reply without credentials and without a named waive (`go`) leaves UI CUJs `BLOCKED`: close static-only with the Phase 3 template.
 
-Phase 2: read `references/phase-2.md` before the first CUJ. Order P0 → P1 → P2. Run every planned CUJ. Before the Phase 3 chat, every row has a status from the list above.
+Phase 2: read `references/phase-2.md` before the first CUJ. Most UI CUJs run in CUJ agents (section One agent per CUJ).
 
 Phase 3: copy the fenced block in `assets/chat-phase3.md`. Tag alone on line 1. Auditor detail under the cut, shape in `references/evidence-table.md`. Then the QA Note drafts (section QA Note), under the cut. The PR comment is drafted only when asked (section PR comment).
 

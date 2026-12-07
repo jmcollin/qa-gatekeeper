@@ -24,6 +24,26 @@ Do not pollute the env. No bulk fixtures. No SQL writes. No sending, replying, f
 
 A UI screenshot alone is not a P0 PASS if Phase 1 required network (or DB, when ON).
 
+## One agent per CUJ
+
+Most UI CUJs run in a sub-agent, the CUJ agent. Snapshots, scripts and network lists stay in the agent. The main session keeps the logins, the orchestration, the checks and the verdict.
+
+- Log in before the first CUJ agent, in the main session, with the user when the login needs them. A CUJ agent cannot ask the user anything.
+- The Chrome DevTools browser is shared, and its selected page is shared too: one CUJ agent at a time, P0 → P1 → P2, each report read before the next agent starts. Never two at once.
+- Pages share cookies by default: one account logged in at a time. Within one priority, group the CUJs by account. Switch accounts (or log out, for a guest CUJ) in the main session between two agents.
+- A fresh general-purpose agent, model `sonnet`, never a fork: a fork carries the whole conversation. Its prompt is the fenced block of `assets/cuj-agent-brief.md`, filled for that CUJ. Description: `QA run <CUJ-id>`.
+- The main session calls Chrome DevTools only to log in or out, for the CUJs below, and for the checks of `references/troubleshooting.md`. It opens an agent's screenshot only when the user asks, or when the report contradicts itself.
+- These CUJs run in the main session, not in a CUJ agent: steps that log in, log out or go through SSO; two accounts in one journey; a step that needs the user during the run (mail link, 2FA).
+- Evidence from the database or a mailbox: the main session collects it after the report. The brief lists only the browser evidence.
+- The brief carries no SHA: `env behind` comes from the main session's own SHA check.
+- Check each report against the evidence Phase 1 listed for that CUJ. `PASS` with an item missing is not a `PASS`: rerun once, naming the missing item. Still missing: `BLOCKED`, and the notes name the missing evidence.
+- No usable report (empty, over budget, off format): rerun once. Still none, or the report says a step opens another tab: run the CUJ in the main session.
+- `session lost` is never the cause shown in the chat. Log in again in the main session and rerun the CUJ, once. Lost again, or the diff touches login or session code: run the CUJ in the main session, where a lost session is a signal. The login fails: `BLOCKED`, with the cause the login page shows (`env down` for 521, 503 or NXDOMAIN, `no account` otherwise).
+- A report that needs a reply from the user (env change, payment probe): the main session asks, under the rules of `SKILL.md`. The agent never acts on it.
+- `FAIL` or `BLOCKED` report: when `SKILL.md` says so, the main session loads `references/troubleshooting.md`, runs its checks itself, and writes the suspect file from the diff (section Suspect file).
+
+No `Agent` tool in the session: run the CUJs in the main session, with section How to run one CUJ. Phase 2 results already given as facts: start no agent, and check those results with the rules above.
+
 ## Severity
 
 - P0 — critical journey, data loss, security, payment, ship blocker

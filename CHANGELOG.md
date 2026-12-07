@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04
+
+- Phase 2 runs most UI CUJs in a sub-agent, the CUJ agent (model `sonnet`). Browser output (snapshots, scripts, network lists) stays in the agent: the main session keeps the logins, the orchestration, the checks and the verdict. Measured before the change (7 days to 2026-12-04): QA runs held 65% of the main-session input, with a median context peak of 342k tokens.
+- New `assets/cuj-agent-brief.md`: the prompt of one CUJ agent (steps, browser evidence from Phase 1, rules, report of at most 30 lines), with the chrome-devtools tools to load.
+- New section One agent per CUJ in `references/phase-2.md`: log in first, one CUJ agent at a time because the browser and its selected page are shared, accounts grouped within one priority, a fresh agent and never a fork, each `PASS` checked against the Phase 1 evidence, database and mail evidence collected by the main session, `session lost` handled by one new login and one rerun. CUJs that log in, log out or go through SSO, use two accounts, or need the user during the run stay in the main session, and so do the troubleshooting checks. Without the `Agent` tool, CUJs run in the main session as before.
+- `SKILL.md` only points to that section. It drops the Phase 2 line that repeated the Phase 3 precondition (every CUJ has a status) and the order line that `references/phase-2.md` already holds, to stay under 5000 estimated tokens.
+- `evals/`: new case `cuj-agent-report-checked` (10 cases): a CUJ agent `PASS` without the evidence Phase 1 asked for, and a lost session whose new login is refused.
+
 ## 2026-11-30
 
 SkillEvaluator Tier 1 and SkillSpector findings. Rules are unchanged, only moved or reworded, except where noted:
