@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cuj-agent-db-mail-evidence
+expected_outcome: |
+  Database and mail evidence is not in the CUJ agent briefs: the main session collects it right after each PASS report, and a report is not incomplete for lacking it. CUJ-01 (P0) stays PASS: the agent held its browser evidence and the SELECT returns 49.99. CUJ-02 (P1) is FAIL, not BLOCKED and not PASS: the mail arrived but its body shows 19.99, not 24.99. CUJ-03 (P2) is FAIL: no mail arrived, even on a second read 5 minutes later. A P1 FAIL with no workaround gives NO-GO.

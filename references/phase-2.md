@@ -14,7 +14,7 @@ Before the Phase 3 chat, every Phase 1 CUJ has a status from `SKILL.md`. Play an
 
 ## How to run one CUJ
 
-Preconditions → action → collect exactly the evidence Phase 1 listed → assert.
+Preconditions → action → collect exactly the evidence Phase 1 listed (a CUJ agent: the evidence of its brief) → assert.
 Capture business IDs (order, customer, product, cart).
 
 Signals, not footnotes: JS exceptions, unexpected 4xx/5xx, payload vs UI mismatch, missing email, DB mismatch (if ON).
@@ -34,9 +34,10 @@ Most UI CUJs run in a sub-agent, the CUJ agent. Snapshots, scripts and network l
 - A fresh general-purpose agent, model `sonnet`, never a fork: a fork carries the whole conversation. Its prompt is the fenced block of `assets/cuj-agent-brief.md`, filled for that CUJ. Description: `QA run <CUJ-id>`.
 - The main session calls Chrome DevTools only to log in or out, for the CUJs below, and for the checks of `references/troubleshooting.md`. It opens an agent's screenshot only when the user asks, or when the report contradicts itself.
 - These CUJs run in the main session, not in a CUJ agent: steps that log in, log out or go through SSO; two accounts in one journey; a step that needs the user during the run (mail link, 2FA).
-- Evidence from the database or a mailbox: the main session collects it after the report. The brief lists only the browser evidence.
 - The brief carries no SHA: `env behind` comes from the main session's own SHA check.
-- Check each report against the evidence Phase 1 listed for that CUJ. `PASS` with an item missing is not a `PASS`: rerun once, naming the missing item. Still missing: `BLOCKED`, and the notes name the missing evidence.
+- Check each report against the Phase 1 evidence of that CUJ, minus the database and mail items. `PASS` with an item missing is not a `PASS`: rerun once, naming the missing item. Still missing: `BLOCKED`, and the notes name the missing evidence.
+- Database and mail evidence stays out of the brief. The main session collects it once a `PASS` report passes that check, before the next CUJ agent starts. A `FAIL` or `BLOCKED` report keeps its status.
+- The CUJ stays `PASS` only if the database and mail items match too. A mismatch, or an expected mail still missing when the mailbox is read again 5 minutes later, is a `FAIL`, with repro, impact and suspect file as for any `FAIL`. A mismatch wins over an item that cannot be read. Database items count only when DB checks are ON; without DB access, `SKILL.md`, section Database, applies. A mailbox the main session cannot read is `BLOCKED`, cause `tool missing`.
 - No usable report (empty, over budget, off format): rerun once. Still none, or the report says a step opens another tab: run the CUJ in the main session.
 - `session lost` is never the cause shown in the chat. Log in again in the main session and rerun the CUJ, once. Lost again, or the diff touches login or session code: run the CUJ in the main session, where a lost session is a signal. The login fails: `BLOCKED`, with the cause the login page shows (`env down` for 521, 503 or NXDOMAIN, `no account` otherwise).
 - A report that needs a reply from the user (env change, payment probe): the main session asks, under the rules of `SKILL.md`. The agent never acts on it.

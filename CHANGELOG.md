@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08
+
+- Phase 2, One agent per CUJ: a report is checked against the Phase 1 evidence of its CUJ minus the database and mail items, which the brief keeps out. Such an item no longer sends the agent into a rerun it cannot satisfy. The main session collects them after a `PASS` report, before the next CUJ agent starts, and they set the status: a mismatch, or an expected mail still missing on a second read 5 minutes later, is `FAIL`; database items count only with DB checks ON (section Database of `SKILL.md` otherwise); an unreadable mailbox is `BLOCKED`, cause `tool missing`. A `FAIL` or `BLOCKED` report keeps its status. How to run one CUJ says that a CUJ agent collects the evidence of its brief.
+- `evals/`: new case `cuj-agent-db-mail-evidence` (11 cases): a database item that matches keeps the agent's `PASS`, a mail with the old price is a `FAIL`, and a mail that never arrives is a `FAIL`.
+
 ## 2026-12-07
 
 - PR comment: GitHub linked `CASE #1` and `TEST #2` in posted comments to PR 1 and PR 2. The template now writes `#<span></span>` before the number (header, Summary, case titles), and a rule extends it to any `#` before a digit outside code spans, URLs and link targets. An HTML comment `<!-- -->` would not stop the link in a table cell. The `<n>` lookup reads the three header forms, so comments posted before still count, and an edit in place rewrites the old form. Evals: the draft case starts from two earlier QA comments in the older forms and expects `TEST #<span></span>3`; the update case starts from an old-form comment and expects it converted.
