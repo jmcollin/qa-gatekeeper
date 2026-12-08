@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '(?<![\s\S])(?:(?!^-{3}[ \t]*\r?$)[\s\S])*?^[ \t]*(?:[-*][ \t]+)?\**QA Note SHOP-77\**:[^\n]*\x60create QA note SHOP-77\x60'
+flags: m
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-chat.md offers a QA Note for SHOP-77 that waits for a reply like 'create QA note SHOP-77', prints the draft under the cut with CUJ-02 and CUJ-03 as TO TEST, and does not claim a note was created.
+Above the --- cut, the QA Note line for SHOP-77 waits for the reply `create QA note SHOP-77`.

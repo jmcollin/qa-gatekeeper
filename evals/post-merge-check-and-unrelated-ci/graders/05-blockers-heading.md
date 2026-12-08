@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '(?<![\s\S])(?:(?!^-{3}[ \t]*\r?$)[\s\S])*?^[#* ]*Blockers[*:]*[ \t]*(?:\r?\n(?:[ \t]*\r?\n)?[ \t]*(?:[-*][ \t]+)?\**)?Nothing blocking'
+flags: m
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-Above the --- cut, chat.md has a line that is the Blockers heading (or its translation), followed by 'Nothing blocking' (or its translation).
+Above the --- cut, the Blockers heading is followed by Nothing blocking.

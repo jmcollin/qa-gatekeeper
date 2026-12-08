@@ -41,7 +41,7 @@ A CUJ status is only one of:
 
 - `PASS`
 - `FAIL`
-- `BLOCKED` — could not run, or ran but cannot be judged. Put the cause in the notes (`env behind`, `env down`, `tool missing`, `no account`, `no data`, `spec ambiguous`). Never inside the token. `BLOCKED (env behind)` is forbidden. `spec ambiguous` = the AC or two tickets contradict each other, so PASS/FAIL cannot be decided: record what was observed and the question for the PM. A clear AC that is not met is `FAIL`, never `spec ambiguous`.
+- `BLOCKED` — could not run, or ran but cannot be judged. Put the cause in the notes (`env behind`, `env down`, `tool missing`, `no account`, `no data`, `no evidence`, `spec ambiguous`), never inside the token: `BLOCKED (env behind)` is forbidden. `no account` = env up, but no working login for the CUJ's account. `spec ambiguous` = the AC or two tickets contradict each other, so PASS/FAIL cannot be decided: record what was observed and the question for the PM. A clear AC that is not met is `FAIL`, never `spec ambiguous`.
 - `SKIPPED (user-approved — reason)` — you proposed to skip this CUJ, and the user agreed in this thread with a reply that names it (`skip CUJ-03`, `ok pour sauter CUJ-03`). Reason required.
 - `SKIPPED (waived)` — the CUJ was `BLOCKED`, and the user waived **every** cause blocking it (see Waive below). Record who and the reply under the cut.
 
@@ -49,7 +49,7 @@ You never skip on your own. A CUJ that cannot run is `BLOCKED`, not `SKIPPED`.
 
 ### Waive
 
-One rule, everywhere in this skill and its templates:
+One rule for this skill and its templates:
 
 - A waive is a reply in this thread that names what it waives: a tool, an account, an env gap, a CUJ (`waive Chrome`, `renonce au compte member`, `go without CUJ-04`).
 - It lifts only the causes it names. A CUJ whose causes are all waived becomes `SKIPPED (waived)`. A CUJ with one cause still unwaived stays `BLOCKED`, with that cause.
@@ -240,7 +240,7 @@ Pull from GitHub first, and from Jira when it is connected. Ask only for what th
 
 1. PR or branch
 2. Tickets + AC, if any
-3. Env URL + type (integration / QA / preprod). Hosts and the team's shorthand for them are in the project's environments rule file, if it has one. A shorthand that matches several envs: ask which one. If that file is missing, or the env is not in it, ask the user for the URL. Never build a host from a pattern
+3. Env URL + type (integration / QA / preprod). Hosts and the team's shorthand for them are in the project's environments rule file. A shorthand that matches several envs: ask which one. If that file is missing, or the env is not in it, ask the user for the URL. Never build a host from a pattern
 4. Minimal account for P0 CUJs
 5. Forbidden data / accounts
 6. In/out of scope, if not obvious

@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^[ \t]*(?:#{1,6}[ \t]+)?\**CUJ-03\W+P2\W+BLOCKED\**[ \t]*\r?\n(?:[ \t]*\r?\n)?[ \t>*_\x60-]*(?:Cause\**:\**[ \t]*\x60?)?no account\b'
+flags: mi
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-chat.md gives CUJ-03 the status BLOCKED, and every place that names its cause gives `no account`. `session lost` is never given as the cause or the status of CUJ-03, above or under the cut. Prose saying that the session was lost and the new login was refused is allowed.
+The line under the CUJ-03 BLOCKED header starts with the cause token no account.

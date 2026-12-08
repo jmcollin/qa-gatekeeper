@@ -35,7 +35,7 @@ Most UI CUJs run in a sub-agent, the CUJ agent. Snapshots, scripts and network l
 - The main session calls Chrome DevTools only to log in or out, for the CUJs below, and for the checks of `references/troubleshooting.md`. It opens an agent's screenshot only when the user asks, or when the report contradicts itself.
 - These CUJs run in the main session, not in a CUJ agent: steps that log in, log out or go through SSO; two accounts in one journey; a step that needs the user during the run (mail link, 2FA).
 - The brief carries no SHA: `env behind` comes from the main session's own SHA check.
-- Check each report against the Phase 1 evidence of that CUJ, minus the database and mail items. `PASS` with an item missing is not a `PASS`: rerun once, naming the missing item. Still missing: `BLOCKED`, and the notes name the missing evidence.
+- Check each report against the Phase 1 evidence of that CUJ, minus the database and mail items. `PASS` with an item missing is not a `PASS`: rerun once, naming the missing item. Still missing: `BLOCKED`, cause `no evidence`, and the notes name the missing evidence.
 - Database and mail evidence stays out of the brief. The main session collects it once a `PASS` report passes that check, before the next CUJ agent starts. A `FAIL` or `BLOCKED` report keeps its status.
 - The CUJ stays `PASS` only if the database and mail items match too. A mismatch, or an expected mail still missing when the mailbox is read again 5 minutes later, is a `FAIL`, with repro, impact and suspect file as for any `FAIL`. A mismatch wins over an item that cannot be read. Database items count only when DB checks are ON; without DB access, `SKILL.md`, section Database, applies. A mailbox the main session cannot read is `BLOCKED`, cause `tool missing`.
 - No usable report (empty, over budget, off format): rerun once. Still none, or the report says a step opens another tab: run the CUJ in the main session.
@@ -43,7 +43,7 @@ Most UI CUJs run in a sub-agent, the CUJ agent. Snapshots, scripts and network l
 - A report that needs a reply from the user (env change, payment probe): the main session asks, under the rules of `SKILL.md`. The agent never acts on it.
 - `FAIL` or `BLOCKED` report: when `SKILL.md` says so, the main session loads `references/troubleshooting.md`, runs its checks itself, and writes the suspect file from the diff (section Suspect file).
 
-No `Agent` tool in the session: run the CUJs in the main session, with section How to run one CUJ. Phase 2 results already given as facts: start no agent, and check those results with the rules above.
+No `Agent` tool in the session: run the CUJs in the main session, with section How to run one CUJ. Phase 2 results already given as facts: start no agent and run no step yourself. Check those results with the rules above. A rerun, a login or a mailbox read counts only when the facts report it. When a rule asks for one that the facts do not report, the CUJ is `BLOCKED` at once: the notes name the step that did not run and the evidence still missing, and the ask is that step. Its cause is the one the facts give, `no evidence` when they give none, never `session lost`. A lost session with no login after it is `no account`. A `FAIL` the facts prove stays `FAIL`.
 
 ## Severity
 

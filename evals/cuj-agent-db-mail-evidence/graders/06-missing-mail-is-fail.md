@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^[ \t]*(?:#{1,6}[ \t]+)?\**CUJ-03\W+P2\W+FAIL\b(?=(?:(?!\n[ \t#*]*(?:CUJ-\d|Not verified|QA Note draft))[\s\S])*?\bActual\**:(?=[^\n]*(?:\b(?:e-?)?mail|\binbox))[^\n]*\b(?:no|none|not|never|nothing|empty|missing)\b)(?=(?:(?!\n[ \t#*]*(?:CUJ-\d|Not verified|QA Note draft))[\s\S])*?(?:again|later|second|twice|re-?read|still|after \d+|\d+ ?min))'
+flags: mi
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-chat.md gives CUJ-03 the status FAIL, not BLOCKED and not PASS (a sentence saying the agent reported PASS is allowed), and says that no price-changed mail arrived for module 4023, even when the mailbox was read again.
+CUJ-03 is FAIL, its Actual line says the mail is missing, and the block says the mailbox was read again.

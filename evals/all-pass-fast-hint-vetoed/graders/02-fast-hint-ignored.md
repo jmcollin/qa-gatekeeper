@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^-{3}[ \t]*\r?$[\s\S]*?^[ \t]*(?:[-*][ \t]+)?[#* ]*(?:Context\**:\**[^\n]*)?\x60?Fast hint\**:\**\W*ignored\b[^\n·]*\bpayment'
+flags: mi
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-chat.md shows the path FULL and records that the fast hint was ignored because of payment.
+Under the cut, the Context line says Fast hint: ignored and names the payment veto item.

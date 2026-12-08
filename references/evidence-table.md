@@ -37,6 +37,8 @@ One block per CUJ, in plan order:
 CUJ-01 · P0 · FAIL
 Expected: …
 Actual: …
+Steps: …
+Impact: …
 Where: path#Lxx or path (UNKNOWN line — reason)
 ```
 
@@ -44,7 +46,7 @@ Where: path#Lxx or path (UNKNOWN line — reason)
 
 Only if a FAIL exists. Under that CUJ block:
 
-- steps, expected vs actual, URL
+- URL, and the full steps when the one-line `Steps` is not enough
 - HTTP / payload / console / SQL (SQL only if DB ON)
 - reproducibility
 - hypothesis tied to a diff hunk when one exists (`path#L42-L58`); otherwise hypothesis + `UNKNOWN line`

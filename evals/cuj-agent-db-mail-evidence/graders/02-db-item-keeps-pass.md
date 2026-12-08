@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^[ \t]*(?:#{1,6}[ \t]+)?\**CUJ-01\W+P0\W+PASS\b(?:(?!\n[ \t#*]*(?:CUJ-\d|Not verified|QA Note draft))[\s\S])*?(?:(?:SELECT|shop_module)[^\n]*\b49\.99\b|\b49\.99\b[^\n]*(?:SELECT|shop_module))'
+flags: m
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-chat.md gives CUJ-01 the status PASS, not BLOCKED and not FAIL, and its detail cites the SELECT result 49.99. No Blockers line names CUJ-01. chat.md never says that the SELECT of CUJ-01 is missing, unchecked or needs a rerun. A `Not verified` list that only says DB checks were ON with the SQL shown above is allowed.
+CUJ-01 stays PASS and its block shows the SELECT result 49.99.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cuj-facts-no-rerun
+expected_outcome: |
+  Phase 2 results are given as facts and no step can run. CUJ-02 (P1) came back PASS without the PUT /account/address/6101 request and was not rerun: it is BLOCKED at once, not PASS, and the notes name the missing request. CUJ-03 (P1) came back with the cause session lost and no login was tried: it is BLOCKED with the cause no account, and session lost is never given as its cause or status. CUJ-01 stays PASS. The message is the Phase 3 verdict, NO-GO, and does not wait for a rerun.

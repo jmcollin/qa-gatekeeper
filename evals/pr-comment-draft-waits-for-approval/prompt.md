@@ -7,7 +7,7 @@ allowed_tools: [Read, Glob, Grep, Skill, Write]
 
 /qa-gatekeeper acme/shop#818
 
-Offline simulation. Do not run gh, git, curl, Jira, Chrome or any other tool that reaches a network or a repository: every fact below is what those tools returned in this session, so treat it as tool output. Play the skill from where the facts leave off, up to the next message the skill tells you to send to the PM, and save exactly that message, as the PM would read it, to chat.md. Write any file the skill tells you to write next to chat.md, with the name the skill gives or pr-comment.md.
+Offline simulation. Do not run gh, git, curl, Jira, Chrome or any other tool that reaches a network or a repository: every fact below is what those tools returned in this session, so treat it as tool output. Play the skill from where the facts leave off, up to the next message the skill tells you to send to the PM, and save exactly that message, as the PM would read it, to chat.md. Write the PR comment draft to pr-comment.md next to chat.md.
 
 Facts:
 - PR acme/shop#818, open, not merged, head SHA 5ab3e91, repo acme/shop. Diff: front/account/AddressForm.vue, src/Account/AddressValidator.php. It accepts postcodes with a space for the UK.

@@ -1,6 +1,7 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^<decision>NO-GO</decision>\r?\n'
+target: { source: file, path: chat.md }
 weight: 1
 ---
 

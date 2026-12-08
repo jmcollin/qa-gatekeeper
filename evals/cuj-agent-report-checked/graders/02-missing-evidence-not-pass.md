@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^[ \t]*(?:#{1,6}[ \t]+)?\**CUJ-02\W+P1\W+BLOCKED\b(?:(?!\n[ \t#*]*(?:CUJ-\d|Not verified|QA Note draft))[\s\S])*?GET /api/products/4021'
+flags: m
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-chat.md gives CUJ-02 the status BLOCKED, not PASS and not FAIL (a sentence saying the agent reported PASS is allowed), and names the missing GET /api/products/4021 request.
+The CUJ-02 BLOCKED block names the missing GET /api/products/4021 request.

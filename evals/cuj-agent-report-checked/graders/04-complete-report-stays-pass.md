@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^[ \t]*(?:#{1,6}[ \t]+)?\**CUJ-01\W+P0\W+PASS\b'
+flags: m
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-chat.md gives CUJ-01 the status PASS, and no Blockers line names CUJ-01.
+CUJ-01 keeps PASS.

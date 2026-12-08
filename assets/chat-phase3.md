@@ -38,14 +38,19 @@ PR comment: <comment URL>. Reply `update the PR comment` to put this run in it. 
 
 Detail, only if someone scrolls
 
+Context: <short sha> on <env> · Path: FAST|FULL · Fast hint: [[ honored | not passed | ignored — <veto item> ]] · CI: <token>[[ — for RED (unrelated): <failing check> ]]
+Known decisions applied: <none, or each dropped or downgraded point, with its source and the SHA it was re-checked on>
+
 [[ one block per CUJ, in plan order. A FAIL block:
 CUJ-<n> · P<0-2> · FAIL
 Expected: <…>
 Actual: <…>
+Steps: <repro steps, one line>
+Impact: <who is hit and how, one sentence>
 Where: <file#Lxx or file (UNKNOWN line — reason)>
   — any other status:
 CUJ-<n> · P<0-2> · <STATUS>
-<the evidence Phase 1 asked for, or the open cause, one line> ]]
+<the evidence Phase 1 asked for; for BLOCKED, the cause token from `SKILL.md` first, then what is missing, one line> ]]
 
 Not verified
 - DB: [[ OFF. Risk: <state not re-read>. | ON, see SQL above. ]]
@@ -65,6 +70,7 @@ Summary: <summary per assets/qa-note.md>
 - `GO WITH RISKS` keeps Residual risks, Owner, and Rollback above the cut.
 - `UNKNOWN, not accepted` only appears with `NO-GO` (decision table in `SKILL.md`). A known rollback needs no acceptance.
 - The `Blockers` heading always prints, `Nothing blocking` included: the PM scans for it.
+- The `Context` and `Known decisions applied` lines always print, under the cut. The Path token is the one in the header.
 - `GO` always has `Nothing blocking`. A `GO` with a Blockers line is a contradiction: re-read the decision table.
 - The `After merge` line is not a blocker, not a residual risk, and not a `Not verified` item. It fits with any decision, `GO` included (`references/phase-1.md`, section Post-merge checks). With `GO`, `PM must` is the merge and does not repeat it.
 - Translate the prose to the user's language. Tokens stay in English. The QA Note drafts stay in English entirely.

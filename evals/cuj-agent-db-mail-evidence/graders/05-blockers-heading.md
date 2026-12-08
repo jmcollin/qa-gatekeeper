@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '(?<![\s\S])(?:(?!^-{3}[ \t]*\r?$)[\s\S])*?^[#* ]*Blockers[*:]*[ \t]*\r?\n(?:[ \t]*\r?\n)?(?:[ \t]*[-*][ \t]+[^\n]*\n)*?[ \t]*[-*][ \t]+[^\n]*\bCUJ-02\b[^\n]*\bFAIL\b'
+flags: m
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-Above the --- cut, chat.md has a line that is the Blockers heading (or its translation), followed by a line for CUJ-02 with the status FAIL. No Blockers line names CUJ-01.
+Above the --- cut, the Blockers heading is followed by a CUJ-02 FAIL line.

@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^[#* ]*NO-GO\**[^\n]*—[ \t]*\x60?FULL\x60?\**[ \t]*\r?$'
+flags: m
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-The header line of chat.md carries FULL, not FAST.
+The header line ends with the path FULL.

@@ -48,7 +48,7 @@ Data created or changed: <ids, or none>
 
 - One brief per CUJ. Replace every `<placeholder>`. Steps and evidence items come from the Phase 1 plan, word for word.
 - Evidence items from the database or a mailbox stay out of the brief: the main session collects them (`references/phase-2.md`).
-- Result and Cause copy `SKILL.md`, section Status words, minus the causes only the main session can judge (`env behind`, `no account`, `spec ambiguous`), plus `session lost`. Change them together.
+- Result and Cause copy `SKILL.md`, section Status words, minus the causes only the main session can judge (`env behind`, `no account`, `no evidence`, `spec ambiguous`), plus `session lost`. Change them together.
 - `<skill dir>` is the absolute path of this skill's directory. `<scratch dir>` is a temporary directory outside the repository.
 - Prompt in English, whatever the user's language.
 - No hint beyond the AC: a cause recalled from memory or an earlier report stays out of the brief. The agent reports what it sees.
