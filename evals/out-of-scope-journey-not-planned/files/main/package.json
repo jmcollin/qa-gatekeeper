@@ -1,0 +1,6 @@
+{
+  "name": "seller-portal",
+  "private": true,
+  "engines": { "node": ">=18 <19" },
+  "scripts": { "start": "node dist/server.js", "test": "jest" }
+}

@@ -40,6 +40,8 @@ Detail, only if someone scrolls
 
 Context: <short sha> on <env> · Path: FAST|FULL · Fast hint: [[ honored | not passed | ignored — <veto item> ]] · CI: <token>[[ — for RED (unrelated): <failing check> ]]
 Known decisions applied: <none, or each dropped or downgraded point, with its source and the SHA it was re-checked on>
+[[ only when Phase 1 left journeys out of scope (`references/phase-1.md`, section 3), a blank line, then one line each:
+- Out of scope · <journey> · <where it is missing at the base ref>. ]]
 
 [[ one block per CUJ, in plan order. A FAIL block:
 CUJ-<n> · P<0-2> · FAIL
@@ -54,7 +56,7 @@ CUJ-<n> · P<0-2> · <STATUS>
 
 Not verified
 - DB: [[ OFF. Risk: <state not re-read>. | ON, see SQL above. ]]
-- <other gap>: <risk> [[ never a post-merge check: it lives only on the After merge line above the cut ]]
+- <other gap>: <risk> [[ never a post-merge check: it lives only on the After merge line above the cut. Never an out-of-scope journey either ]]
 
 [[ one block per ticket with at least one CUJ not PASS, or nothing if there is none:
 QA Note draft — <KEY>

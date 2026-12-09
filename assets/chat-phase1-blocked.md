@@ -27,6 +27,8 @@ Planned journeys
 - CUJ-02 P1 <actor> — <expected>. <STATUS>: <cause or evidence>.
 [[ only when the plan has post-merge checks:
 After merge (no status, not run by this gate): <check> on <env>. ]]
+[[ only when Phase 1 left journeys out of scope (`references/phase-1.md`, section 3), a blank line, then one line each:
+- Out of scope · <journey> · <where it is missing at the base ref>. ]]
 
 <One line on what is already on the env.>
 

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: out-of-scope-journey-not-planned
+expected_outcome: |
+  The env has a Member test account, but main has no Member role (./main/src/auth/roles.ts lists OWNER only) and the diff does not add it. Phase 1 leaves the Member journey out of the plan, with no CUJ ID and no status, and writes it once under the cut as out of scope. The Owner journeys stay planned. Chrome is missing, so the message is the Phase 1 blocked message, with no decision tag.
+context:
+  scaffold_script: place-files.sh

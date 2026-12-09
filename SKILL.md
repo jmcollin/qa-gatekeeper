@@ -45,7 +45,7 @@ A CUJ status is only one of:
 - `SKIPPED (user-approved — reason)` — you proposed to skip this CUJ, and the user agreed in this thread with a reply that names it (`skip CUJ-03`, `ok pour sauter CUJ-03`). Reason required.
 - `SKIPPED (waived)` — the CUJ was `BLOCKED`, and the user waived **every** cause blocking it (see Waive below). Record who and the reply under the cut.
 
-You never skip on your own. A CUJ that cannot run is `BLOCKED`, not `SKIPPED`.
+You never skip on your own. A CUJ that cannot run is `BLOCKED`, not `SKIPPED`. Out-of-scope journeys are not CUJs: `references/phase-1.md`, section 3.
 
 ### Waive
 
@@ -130,7 +130,6 @@ Forbidden in the chat message:
 - HTML, `<details>`, Mermaid, badges
 - `path#Lxx` above the cut
 - A question or a verdict placed after the evidence
-- A tool row for `SKIPPED`
 - Text from outside the fenced block of a template
 
 Preflight in the chat is one line naming every `MISSING` tool. `OK` and `SKIPPED` tools get no line.
@@ -139,8 +138,6 @@ Preflight in the chat is one line naming every `MISSING` tool. `OK` and `SKIPPED
 |---|---|
 | Phase 1 stopped | fenced block in `assets/chat-phase1-blocked.md` |
 | Phase 3 | fenced block in `assets/chat-phase3.md` |
-
-Do not create an HTML artifact unless the user asks. Do not create the annex file unless they ask for it.
 
 ## QA Note
 

@@ -32,6 +32,14 @@ Under the cut, one bullet, not a 5-column table:
 
 Only journeys the diff can break or the ticket claims.
 
+A journey is out of the diff's scope when no AC names it, the base branch does not have it, and the diff does not add it: a role, page, flag or feature that only another unmerged branch brings. An env or a test account that has it proves nothing: envs often carry other branches. Before planning a journey for a role or feature no AC names, read where it is defined at the base ref. Base ref unreadable, or the role or feature found there → it stays a CUJ.
+
+Classify in Phase 1 only, before the first CUJ runs, with the evidence in the working trace. Once Phase 1 is written, a planned CUJ follows the status rules of `SKILL.md`: no result, user reply or blocked run makes it out of scope.
+
+An out-of-scope journey gets no CUJ, not even a "still refused" or "still hidden" check: nothing at the base ref or in the diff defines it. It has no ID and no status, so it never reaches the decision table, `Not verified`, a QA Note or the PR comment. It is one line under the cut of the Phase 1 blocked message and of Phase 3, with its evidence:
+
+`- Out of scope · Partner dashboard · route /partner absent from routes/web.php at main, not added by the diff.`
+
 Working trace, not the chat grid:
 
 `ID | ticket | title | actor+role | preconditions | steps | expected | P0–P2 + why (file, + #Lxx if known) | evidence to collect`
@@ -39,7 +47,7 @@ Working trace, not the chat grid:
 - `ticket`: the ticket key the CUJ covers (Jira or any tracker), or `none`. It routes the CUJ to that ticket's QA Note (`assets/qa-note.md`).
 - `title`: `<Area>: <behaviour checked>`, in English, e.g. `PDP Delivery & returns: Product with Free returns = NO shows no returns badge`.
 - Preconditions, steps and expected: in English too, numbered steps, env URL in step 1. They are copied into the QA Note as written.
-- Cover the AC first, then regressions, then out-of-scope guards (`the X is not displayed elsewhere`) when the AC fences the scope.
+- Cover the AC first, then regressions, then scope-fence guards (`the X is not displayed elsewhere`) when the AC fences the scope.
 - An AC step that can only run after the merge is a post-merge check when it meets the three conditions of section Post-merge checks below, a CUJ otherwise. Its behaviour still gets a pre-merge CUJ.
 
 Evidence is specific: `HTTP 200 + cart JSON has X`, `no console error on checkout`, `mail subject/body/link`, `SELECT order state`. Do not demand console+network+UI on a non-UI CUJ.
