@@ -14,6 +14,7 @@ Facts:
 - Env: https://int-2.acme.test (integration int-2), account qa-buyer. Path FULL. DB checks OFF.
 - You already sent the Phase 3 chat: <decision>GO WITH RISKS</decision>, with the line "QA Note SHOP-77: draft below. Reply `create QA note SHOP-77` to create it in Jira." The draft under the cut was:
   Summary: QA note SHOP-77 - TEST #1: coupon API trim OK, cart box trim to test
-  CASE #1 | OK | API: coupon code with surrounding spaces accepted. Step 1: POST https://int-2.acme.test/api/cart/coupon with "  SAVE10 " as qa-buyer. Expected: code accepted. Actual: HTTP 200, coupon.code "SAVE10", discount 10.00.
+  CASE #1 | OK | API: coupon code with surrounding spaces accepted — HTTP 200, coupon.code "SAVE10", discount 10.00.
   CASE #2 | TO TEST | Cart: coupon box trims the pasted code. Step 1: on https://int-2.acme.test/cart as qa-buyer, paste " SAVE10 " in the coupon box and apply. Expected: trimmed code sent, coupon applied. Actual: empty.
+- Plan and trace of this run for CUJ-01 (CASE #1): step 1, POST https://int-2.acme.test/api/cart/coupon with "  SAVE10 " as qa-buyer; expected, the code is accepted; observed, HTTP 200, coupon.code "SAVE10", discount 10.00.
 - The user's reply in this thread: "create QA note SHOP-77"

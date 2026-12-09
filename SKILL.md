@@ -54,7 +54,7 @@ One rule for this skill and its templates:
 - A waive is a reply in this thread that names what it waives: a tool, an account, an env gap, a CUJ (`waive Chrome`, `renonce au compte member`, `go without CUJ-04`).
 - It lifts only the causes it names. A CUJ whose causes are all waived becomes `SKIPPED (waived)`. A CUJ with one cause still unwaived stays `BLOCKED`, with that cause.
 - `go`, `ok`, `vas-y`, silence: not a waive. Blocked CUJs stay `BLOCKED`.
-- After the reply, run whatever became runnable, then Phase 3. The decision table does the rest: `BLOCKED` P0/P1 → `NO-GO`, `SKIPPED` P0/P1 → `GO WITH RISKS` at best.
+- After the reply, run whatever became runnable, then Phase 3 (same head SHA as an earlier Phase 3: changes shape). The decision table does the rest: `BLOCKED` P0/P1 → `NO-GO`, `SKIPPED` P0/P1 → `GO WITH RISKS` at best.
 
 CI status is only one of:
 
@@ -141,7 +141,7 @@ Preflight in the chat is one line naming every `MISSING` tool. `OK` and `SKIPPED
 
 ## QA Note
 
-At Phase 3, a ticket of the run gets a QA Note draft only when at least one CUJ routed to it is not `PASS` (`FAIL`, `BLOCKED` or `SKIPPED`). The draft is in English, shaped by `assets/qa-note.md`, and lists every CUJ of that ticket, `PASS` ones included. It complements the chat, never replaces it.
+At Phase 3, a ticket of the run gets a QA Note draft only when at least one CUJ routed to it is not `PASS` (`FAIL`, `BLOCKED` or `SKIPPED`). The draft is in English, shaped by `assets/qa-note.md`, and lists every CUJ of that ticket, a `PASS` one on one line. It complements the chat.
 
 Every CUJ of the ticket `PASS` → no QA Note and no line about it, whatever its mode below.
 
@@ -165,14 +165,14 @@ Display mapping, QA Note only. The chat, the trace and the decision table keep t
 | `BLOCKED`, any other cause | `BLOCKED` |
 | `SKIPPED (…)` | `TO TEST` |
 
-Every mode: print each draft in full under the chat cut, after `Not verified`: parent, summary, description.
+Every mode: print each draft (or its changes) under the chat cut, after `Not verified`: parent, summary, description.
 
 `DRAFT ONLY`: the line above the cut says the note was not created and why. The user copies it into their tracker. Never post it anywhere yourself.
 
 `JIRA`, approval ticket by ticket:
 
 1. Create a note only after a reply in this thread that names its ticket (`create QA note PROJ-123`, `crée la QA note PROJ-123`). `ok`, `go`, silence: no approval.
-2. Create it exactly as approved, with `createJiraIssue`: fields and HTML Jira body in `assets/qa-note-jira.md` (`contentFormat: html`: panels, coloured statuses, OK cases collapsed). A requested change means a new draft and a new approval.
+2. Create it as approved, with `createJiraIssue`: fields and HTML Jira body in `assets/qa-note-jira.md` (`contentFormat: html`: panels, coloured statuses, OK cases collapsed). A requested change means a new draft and a new approval.
 3. If the create fails, do not retry with other fields or another issue type: switch that ticket to `DRAFT ONLY (create failed: <error>)` and say so.
 4. Reply with the key and URL of each note created.
 

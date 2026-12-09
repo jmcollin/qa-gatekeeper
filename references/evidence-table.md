@@ -32,7 +32,7 @@ Do not cite ticket status. In the chat, do not repeat A as a second essay.
 
 ## B. Execution
 
-One block per CUJ, in plan order:
+One block per CUJ, in plan order. Under the chat cut, a CUJ covered by a QA Note draft gets no block: its case in the draft holds the evidence.
 
 ```text
 CUJ-01 · P0 · FAIL
@@ -45,7 +45,7 @@ Where: path#Lxx or path (UNKNOWN line — reason)
 
 ## C. Failures
 
-Only if a FAIL exists. Under that CUJ block:
+Only if a FAIL exists. Under that CUJ block, or in its QA Note case:
 
 - URL, and the full steps when the one-line `Steps` is not enough
 - HTTP / payload / console / SQL (SQL only if DB ON)
