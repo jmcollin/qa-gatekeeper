@@ -20,21 +20,21 @@ Render the approved draft into this HTML. Emit the fragment only, without the fe
 
 ```html
 <h2><strong>[[ <PROJECT LABEL> | ]]TEST #<n> | </strong><span style="color: <decision colour>"><strong><GO|NO-GO|GO WITH RISKS></strong></span></h2>
-<div data-type="panel-info"><h3><strong>TESTING ENVIRONMENT: <INTEGRATION (<env name>) 🌐|QA 🌐|PREPROD 🌐|LOCAL 🖥️></strong></h3><pre><code><environment URL></code></pre><p><strong>BRANCH NAME: </strong><code><branch></code></p></div>
+<div data-type="panel-info"><h3><strong>TESTING ENVIRONMENT: <INTEGRATION (<env name>) 🌐|QA 🌐|PREPROD 🌐|LOCAL 🖥></strong></h3><pre><code><environment URL></code></pre><p><strong>BRANCH NAME: </strong><code><branch></code></p></div>
 <div data-type="panel-info"><h3><strong>INITIAL CONDITIONS/EXTRA INFO:</strong></h3><p><em><initial conditions line></em></p></div>
 <div data-type="panel-info"><h3><strong>📊 SUMMARY</strong></h3><p><span style="color: #403294"><strong>CASE #1</strong></span><strong> | </strong>{STATUS}<br><span style="color: #403294"><strong>CASE #2</strong></span><strong> | </strong>{STATUS}</p></div>
 <div data-type="panel-note"><h3><strong>📝 TESTS</strong></h3></div>
 <p><span style="color: #403294"><strong>CASE #1</strong></span><strong> | </strong>{STATUS}<strong> | <Area>: <behaviour checked></strong></p>
-[[ OK case: wrap everything below the case title, up to the closing </div> of ACTUAL RESULT, in
+[[ OK case: the draft has one line. Below the case title, build its full block only from the plan and the trace of this run for that CUJ (preconditions, steps, expected, and the draft's line as the actual result), leaving out any part they do not give, up to the closing </div> of ACTUAL RESULT, and wrap it in
 <details><summary>DETAILS ↴</summary> … </details>
-  — any other status: no <details> ]]
+  — any other status: the draft's block, no <details> ]]
 <p><strong>PRECONDITIONS:</strong></p><ul><li><p><em><precondition></em></p></li></ul>
 <h3><strong>STEPS:</strong></h3><ol><li><p><step, URLs as <a href="URL">URL</a>></p></li></ol>
 <div data-type="panel-info"><p><strong>EXPECTED RESULT:</strong></p><ul><li><p><expected></p></li></ul></div>
 <div data-type="<actual panel>"><p><strong>ACTUAL RESULT:</strong></p><ul><li><p><one bullet of the draft per item></p></li></ul></div>
 <hr>
 [[ only when the draft has an AFTER MERGE block:
-<div data-type="panel-note"><h3><strong>⏭️ AFTER MERGE</strong></h3></div>
+<div data-type="panel-note"><h3><strong>⏭ AFTER MERGE</strong></h3></div>
 <p><strong><Area>: <behaviour checked></strong></p>
 <h3><strong>STEPS:</strong></h3><ol><li><p><step, URLs as <a href="URL">URL</a>></p></li></ol>
 <div data-type="panel-info"><p><strong>EXPECTED RESULT:</strong></p><ul><li><p><expected></p></li></ul></div>
@@ -59,6 +59,6 @@ HTML limits (Jira rejects or flattens otherwise): no `<details>` or table inside
 
 ## Rules
 
-- The Jira body says exactly what the approved draft says. A difference is a new draft and a new approval.
+- The Jira body says exactly what the approved draft says, plus the collapsed block of each OK case, built only from the plan and trace of this run, with no new finding. Any other difference is a new draft and a new approval.
 - Never print the HTML in the chat.
 - Do not print this Rules section.

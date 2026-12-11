@@ -1,11 +1,11 @@
 # QA Note — one per ticket with a CUJ not PASS, always in English
 
-Everything outside the fences is an instruction. The QA Note is the QA report attached to one ticket. In `JIRA` mode it is created as a Jira sub-task of type `QA Note` under the ticket; in `DRAFT ONLY` mode it is only printed, for the user to copy into their tracker. It complements the Phase 3 chat; it never replaces it. The modes, the approval rule and the status mapping are in `SKILL.md` (section QA Note). Do not restate them. A filled draft (PROJ-123) is in `assets/example-good.md`, section QA Note; the shape to avoid is in `assets/example-bad.md`, section QA Note.
+Everything outside the fences is an instruction. The QA Note is the QA report attached to one ticket. In `JIRA` mode it is created as a Jira sub-task of type `QA Note` under the ticket; in `DRAFT ONLY` mode it is only printed, for the user to copy into their tracker. It complements the Phase 3 chat; it never replaces the lines above the cut. The modes, the approval rule and the status mapping are in `SKILL.md` (section QA Note). Do not restate them. A filled draft (PROJ-123) is in `assets/example-good.md`, section QA Note; the shape to avoid is in `assets/example-bad.md`, section QA Note.
 
 The note has one content and two renderings:
 
 - **Draft** (this file, markdown): what is printed under the chat cut, in every mode. This is what the user approves.
-- **Jira body** (`assets/qa-note-jira.md`, HTML): `JIRA` mode only, loaded after the reply that approves the note. The approved draft, rendered with Jira panels, colours and collapsed OK cases. Same words, same order, same cases: rendering adds markup, never content.
+- **Jira body** (`assets/qa-note-jira.md`, HTML): `JIRA` mode only, loaded after the reply that approves the note. The approved draft, rendered with Jira panels and colours. Same words, same order, same cases: rendering adds markup, never content. One exception: each OK case, one line in the draft, gets its full block in Jira, collapsed, built from this run's facts.
 
 Summary line, every mode: `QA note <KEY> - TEST #<n>: <one-line outcome>`, e.g. `QA note PROJ-123 - TEST #1: Free returns badge OK, badge ordering blocked, bundle scope to discuss`. Print the parent, that summary, and the draft.
 
@@ -23,7 +23,7 @@ Copy the content of the fence, without the fence lines. `[[ … ]]` is a choice:
 ```markdown
 ## **[[ <PROJECT LABEL> | ]]TEST #<n> | <GO|NO-GO|GO WITH RISKS>**
 
-### **TESTING ENVIRONMENT: <INTEGRATION (<env name>) 🌐|QA 🌐|PREPROD 🌐|LOCAL 🖥️>**
+### **TESTING ENVIRONMENT: <INTEGRATION (<env name>) 🌐|QA 🌐|PREPROD 🌐|LOCAL 🖥>**
 
 <environment URL>
 
@@ -40,7 +40,13 @@ _<PR <id> · <short sha> · FAST|FULL · accounts by role label (never credentia
 
 ### **📝 TESTS**
 
-**CASE #1 | <OK|KO|BLOCKED|TO TEST|TO DISCUSS> | <Area>: <behaviour checked>**
+[[ one entry per case, in order. An OK case is one line:
+**CASE #<n> | OK | <Area>: <behaviour checked>** — <observation that proves it, with business IDs (product, order, customer), measured values, languages or breakpoints checked>[[ (Note: <only if checked against a proxy, e.g. no data for the exact precondition>) ]]
+[[ only if a defect outside the scope was seen during this case:
+* Side note (pre-existing, out of scope): <one sentence> ]]
+  — any other status, the full block: ]]
+
+**CASE #<n> | <KO|BLOCKED|TO TEST|TO DISCUSS> | <Area>: <behaviour checked>**
 
 **PRECONDITIONS:**
 
@@ -57,13 +63,12 @@ _<PR <id> · <short sha> · FAST|FULL · accounts by role label (never credentia
 
 **ACTUAL RESULT:**
 
-[[ OK:
-* <observation that proves it, with business IDs (product, order, customer), measured values, languages or breakpoints checked>
-* Note: <only if checked against a proxy, e.g. no data for the exact precondition>
-  — KO:
+[[ KO:
 * <observation, with URL and evidence: HTTP status / payload / console / SQL if DB ON>
+* Impact: <who is hit and how, one sentence>
 * Severity: P<0-3>. Reproduced <n/m | once>.
 * Suspect: <path#Lxx | path (UNKNOWN line — reason)> (<root-cause hypothesis tied to a diff hunk, or UNKNOWN>)
+* Fix: <the fix, or the automated test that would have caught it>
   — BLOCKED:
 * <what was tried, with IDs/URLs, and why it cannot be verified here>
 * Unblocker: <data, access, deploy>
@@ -79,7 +84,7 @@ _<PR <id> · <short sha> · FAST|FULL · accounts by role label (never credentia
 ---
 
 [[ only when this ticket has post-merge checks:
-### **⏭️ AFTER MERGE**
+### **⏭ AFTER MERGE**
 
 **<Area>: <behaviour checked>**
 
@@ -97,7 +102,7 @@ _<PR <id> · <short sha> · FAST|FULL · accounts by role label (never credentia
 
 - English only, whatever the chat language.
 - Header token = the `<decision>` token of the Phase 3 chat. Same token, never another.
-- One block per case, `---` (draft) or `<hr>` (Jira body) after each. SUMMARY lists every case, in order.
+- One entry per case, `---` (draft) or `<hr>` (Jira body) after each: one line for an OK case, the full block for any other status. SUMMARY lists every case, in order.
 - The PM-facing chat stays the decision surface. Do not copy the note above the chat cut. Never print the HTML in the chat.
 - Facts only from this run. Never copy facts from an example.
 - Do not print this Rules section.

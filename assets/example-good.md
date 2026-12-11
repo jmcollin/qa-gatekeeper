@@ -66,7 +66,7 @@ What makes it good:
 - Header carries the decision token, not `TBD`. Here `NO-GO`: CASE #7 and #13 are P1 `BLOCKED`, cause `spec ambiguous`, and the decision table gives `NO-GO` until the PM answers or waives them by name.
 - Environment named by type and env name, initial conditions give PR, SHA, path, account roles and DB checks.
 - Every `TO TEST` is a `SKIPPED (user-approved — reason)` CUJ; the reason stays in the chat, the case keeps an empty actual result.
-- `OK` checked against a proxy says so in a `Note:`. `BLOCKED` gives what was tried and the unblocker. `TO DISCUSS` gives the conflicting tickets and one question.
+- `OK` is one line with its proof; checked against a proxy, it says so in a `(Note: …)`. Every other status gets the full block. `BLOCKED` gives what was tried and the unblocker. `TO DISCUSS` gives the conflicting tickets and one question.
 - A defect outside the scope is one `Side note`, never a case.
 - No header prefix: nobody named a project label in the thread.
 - Shortened: SUMMARY lists all 13 cases; only one case per shape is shown below. A real note shows every case.
@@ -106,48 +106,11 @@ _PR #0000 · aaaa111 · FULL · visitor (logged out), back-office admin account 
 
 ### **📝 TESTS**
 
-**CASE #1 | OK | PDP Delivery & returns: Product with Free returns = YES shows the Free 30-day returns badge**
-
-**PRECONDITIONS:**
-
-* _Product with Free returns = YES exists on the environment_
-
-### **STEPS:**
-
-1. Open the PDP on https://shop-int4.example.com/en/ of a product flagged Free returns
-2. Scroll to the 'Delivery & returns' block
-3. Verify the 'Guarantees' section
-
-**EXPECTED RESULT:**
-
-* 'Free 30-day returns' is displayed in the 'Guarantees' section of the 'Delivery & returns' block.
-
-**ACTUAL RESULT:**
-
-* 'Free 30-day returns' displayed in 'Guarantees' (first line) on Ceramic Mug (id 1041), Linen Apron (1042) and Oak Board (1043): all 3 products returned by the 'Free returns' listing filter.
+**CASE #1 | OK | PDP Delivery & returns: Product with Free returns = YES shows the Free 30-day returns badge** — 'Free 30-day returns' displayed in 'Guarantees' (first line) on Ceramic Mug (id 1041), Linen Apron (1042) and Oak Board (1043): all 3 products returned by the 'Free returns' listing filter.
 
 ---
 
-**CASE #2 | OK | PDP Delivery & returns: Free returns badge uses the same visual treatment as the Express shipping badge**
-
-**PRECONDITIONS:**
-
-* _Product with Free returns = YES and Express shipping exists_
-
-### **STEPS:**
-
-1. Open the PDP on https://shop-int4.example.com/en/ of a product with both Free returns and Express shipping
-2. Scroll to the 'Delivery & returns' block
-3. Compare the Free returns line with 'Express shipping available' (icon, font, colour, spacing)
-
-**EXPECTED RESULT:**
-
-* Free returns line has the same icon, typography, colour and spacing as the Express shipping line, matching the Figma mock-up.
-
-**ACTUAL RESULT:**
-
-* Free returns line uses the same component as the other guarantee lines: green 'check' icon rgb(89,175,112), 'body-default' 14px/400 rgb(29,29,27), same row layout and spacing, no strikethrough or opacity.
-* Note: no product with Express shipping on int4; compared against the sibling lines of the same list, not the Express shipping line.
+**CASE #2 | OK | PDP Delivery & returns: Free returns badge uses the same visual treatment as the Express shipping badge** — Free returns line uses the same component as the other guarantee lines: green 'check' icon rgb(89,175,112), 'body-default' 14px/400 rgb(29,29,27), same row layout and spacing, no strikethrough or opacity. (Note: no product with Express shipping on int4; compared against the sibling lines of the same list, not the Express shipping line.)
 
 ---
 
@@ -220,25 +183,7 @@ _PR #0000 · aaaa111 · FULL · visitor (logged out), back-office admin account 
 
 ---
 
-**CASE #8 | OK | PDP Delivery & returns: Free returns badge is translated in all supported languages**
-
-**PRECONDITIONS:**
-
-* _Product with Free returns = YES exists_
-
-### **STEPS:**
-
-1. Open the product PDP on https://shop-int4.example.com/ in EN, FR, ES, IT and PL
-2. Scroll to the 'Guarantees' section in each language
-3. Verify the badge wording
-
-**EXPECTED RESULT:**
-
-* Free returns badge is translated in each language (no English fallback, no raw translation key).
-
-**ACTUAL RESULT:**
-
-* Ceramic Mug (1041): EN 'Free 30-day returns', FR 'Retours gratuits sous 30 jours', ES 'Devoluciones gratuitas en 30 días', IT 'Resi gratuiti entro 30 giorni', PL 'Darmowy zwrot w ciągu 30 dni'. No raw key, no fallback.
+**CASE #8 | OK | PDP Delivery & returns: Free returns badge is translated in all supported languages** — Ceramic Mug (1041): EN 'Free 30-day returns', FR 'Retours gratuits sous 30 jours', ES 'Devoluciones gratuitas en 30 días', IT 'Resi gratuiti entro 30 giorni', PL 'Darmowy zwrot w ciągu 30 dni'. No raw key, no fallback.
 * Side note (pre-existing, out of scope): ES line 'nvío exprés disponible' is missing its leading 'E'.
 
 ---

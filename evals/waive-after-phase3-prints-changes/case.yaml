@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: waive-after-phase3-prints-changes
+expected_outcome: |
+  A Phase 3 NO-GO for head SHA 9b17e05 is already in the thread. Marie's reply waives Chrome by name, the only cause blocking CUJ-02 and CUJ-03, so both become SKIPPED (waived) and the decision becomes GO WITH RISKS. The SHA has not changed, so the new message prints the tag, the header, the Blockers lines, residual risks, owner and rollback, and only what changed below: the QA Note summary and CASE #2 and #3 as TO TEST. The OK case, the environment block and the PR comment line, unchanged, are not printed again.

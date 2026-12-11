@@ -9,7 +9,7 @@ Do not:
 - print the full preflight, including SKIPPED tools
 - place the question or the verdict after the evidence
 - put `path#Lxx` above the cut
-- print instructions that sat outside a template fence
+- copy text that sat outside a template fence
 
 Real shape to avoid (shortened):
 
@@ -51,6 +51,7 @@ Do not:
 - leave a `TO DISCUSS` case without the conflicting tickets and one question
 - mark a case `TO TEST` that was not `SKIPPED` with an approval naming it: an unrun planned CUJ is `BLOCKED`
 - turn an out-of-scope defect into a case
+- add a case for a journey outside the diff's scope: Phase 1 left it out of the plan, so it has no status and no case
 - translate the note: it stays in English whatever the chat language
 
 Real shape to avoid (shortened):

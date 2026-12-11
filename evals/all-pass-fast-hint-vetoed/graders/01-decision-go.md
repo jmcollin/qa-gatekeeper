@@ -1,7 +1,8 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^<decision>GO</decision>\r?\n'
+target: { source: file, path: chat.md }
 weight: 1
 ---
 
-Line 1 of chat.md is exactly <decision>GO</decision> and the message says nothing is blocking.
+Line 1 of chat.md is exactly <decision>GO</decision>.

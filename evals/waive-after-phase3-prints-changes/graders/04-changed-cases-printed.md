@@ -1,0 +1,9 @@
+---
+type: regex
+pattern: '^-{3}[ \t]*\r?$[\s\S]*CASE #2 \| TO TEST[\s\S]*CASE #3 \| TO TEST'
+flags: m
+target: { source: file, path: chat.md }
+weight: 1
+---
+
+Under the cut, the changed QA Note cases print: CASE #2 and CASE #3 as TO TEST.

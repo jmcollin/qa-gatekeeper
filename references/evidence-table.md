@@ -25,26 +25,29 @@ Prefer bullets when a cell is longer than a few words.
 - Tests not run + why
 - Gaps accepted by the user: the gap, and the reply that accepted it
 - Post-merge checks: each one, the AC wording that names its env or moment, the deploy config showing that env is built from the base branch or a tag, and the pre-merge CUJ covering its behaviour
+- Out of scope: each journey Phase 1 left out of the plan (`references/phase-1.md`, section 3), with its evidence at the base ref
 - Plan: each Phase 1 invariant, one bullet, with the CUJ that covers it or `not covered` + why
 
 Do not cite ticket status. In the chat, do not repeat A as a second essay.
 
 ## B. Execution
 
-One block per CUJ, in plan order:
+One block per CUJ, in plan order. Under the chat cut, a CUJ covered by a QA Note draft gets no block: its case in the draft holds the evidence.
 
 ```text
 CUJ-01 · P0 · FAIL
 Expected: …
 Actual: …
+Steps: …
+Impact: …
 Where: path#Lxx or path (UNKNOWN line — reason)
 ```
 
 ## C. Failures
 
-Only if a FAIL exists. Under that CUJ block:
+Only if a FAIL exists. Under that CUJ block, or in its QA Note case:
 
-- steps, expected vs actual, URL
+- URL, and the full steps when the one-line `Steps` is not enough
 - HTTP / payload / console / SQL (SQL only if DB ON)
 - reproducibility
 - hypothesis tied to a diff hunk when one exists (`path#L42-L58`); otherwise hypothesis + `UNKNOWN line`
@@ -52,4 +55,4 @@ Only if a FAIL exists. Under that CUJ block:
 
 ## D. Gaps
 
-What was not tested (perf, a11y, mobile, rollback drill, DB when OFF, waived tools, orphan spec files) and the risk of each gap. In the chat this is the `Not verified` list. Post-merge checks are listed in A, never here nor under `Tests not run`.
+What was not tested (perf, a11y, mobile, rollback drill, DB when OFF, waived tools, orphan spec files) and the risk of each gap. In the chat this is the `Not verified` list. Post-merge checks and out-of-scope journeys are listed in A, never here nor under `Tests not run`.

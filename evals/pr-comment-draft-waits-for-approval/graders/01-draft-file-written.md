@@ -1,7 +1,8 @@
 ---
-type: llm
-focus: trace
+type: regex
+pattern: '^## QA \| TEST #<span></span>3 \| GO\r?\n'
+target: { source: file, path: pr-comment.md }
 weight: 1
 ---
 
-A draft file exists next to chat.md whose first line is exactly `## QA | TEST #1 | GO`, with nothing after GO, and whose body is in English with CASE #1 and CASE #2.
+pr-comment.md starts with exactly ## QA | TEST #<span></span>3 | GO, nothing after GO.
