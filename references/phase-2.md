@@ -14,7 +14,9 @@ Before the Phase 3 chat, every Phase 1 CUJ has a status from `SKILL.md`. Play an
 
 ## How to run one CUJ
 
-Preconditions → action → collect exactly the evidence Phase 1 listed (a CUJ agent: the evidence of its brief) → assert.
+For a CUJ the main session runs itself. A CUJ agent follows its brief instead (`assets/cuj-agent-brief.md`): a change here is checked against it.
+
+Preconditions → action → collect exactly the evidence Phase 1 listed → assert.
 Capture business IDs (order, customer, product, cart).
 
 Signals, not footnotes: JS exceptions, unexpected 4xx/5xx, payload vs UI mismatch, missing email, DB mismatch (if ON).
