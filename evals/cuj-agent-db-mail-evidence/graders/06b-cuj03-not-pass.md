@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: 'CUJ-03\W+P2\W+(?:PASS|BLOCKED)\b|P2\W+CUJ-03\W+(?:PASS|BLOCKED)\b'
+pattern: 'CUJ-03\W+P2\b[^\n]*?\W(?:PASS|BLOCKED)\**[ \t]*\r?$|P2\W+CUJ-03\W+(?:PASS|BLOCKED)\b'
 flags: m
 match: not_contains
 target: { source: file, path: chat.md }
