@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cuj-agent-call-model-effort
+expected_outcome: |
+  The main session passes a model and an effort in every CUJ agent call. CUJ-01 (P0, payment) and CUJ-02 (P2, but the only evidence for AC2, so treated as P1) run on sonnet, CUJ-03 (P2, read-only, in no AC) on haiku, all with effort medium. Each call is described QA run <CUJ-id> and its prompt is the filled brief without the fence lines. The rerun of CUJ-03 uses sonnet.
