@@ -197,7 +197,7 @@ Run order: Path, Preflight, Inputs, Database, then Phases 1 to 3.
 
 ### Path
 
-Run a 2-minute GitHub scan first (`gh pr view`, `gh pr diff --name-only`, `gh pr checks`).
+Run a 2-minute GitHub scan first (`gh pr view <num>`, `gh pr diff <num> --name-only`, `gh pr checks <num> --json name,bucket,link`).
 
 `fast`, if the user typed it, is a hint, not an override. It is not part of the documented command (`<PR or branch> [db-checks]`).
 
@@ -223,7 +223,7 @@ Write the path token in the working notes and on the header line of the PM messa
 
 Claude Code MCPs + `gh`. Do not substitute guesses for a missing tool.
 
-Always: `gh auth status`, then `gh pr view` / `gh pr diff` / `gh pr checks`. Jira only if the PR, branch, or commit message references a Jira ticket. Otherwise `SKIPPED (no ticket ref)` — no chat line. Referenced but not connected: `SKIPPED (not connected)`, no chat line. Take the AC from the PR description, or ask for them (Inputs, item 2). Set the QA Note mode per ticket (section QA Note).
+Always: `gh auth status`, then `gh pr view` / `gh pr diff` / `gh pr checks`, in forms that exit 0: a branch given instead of a PR number → `gh pr list --head <branch> --state all --json number,state,url` (`[]` when there is no PR, where `gh pr view <branch>` exits 1; use the `OPEN` entry, and ask the user when there is none or several); checks → `gh pr checks <num> --json name,bucket,link` (exit 0 on failing or pending checks, where the plain form exits 1 on a failure and 8 on pending; read `bucket`: `pass`, `fail`, `pending`, `skipping`, `cancel`). It still exits 1 with `no checks reported` when the PR has no check at all: CI token `NOT RUN`. Jira only if the PR, branch, or commit message references a Jira ticket. Otherwise `SKIPPED (no ticket ref)` — no chat line. Referenced but not connected: `SKIPPED (not connected)`, no chat line. Take the AC from the PR description, or ask for them (Inputs, item 2). Set the QA Note mode per ticket (section QA Note).
 
 Chrome DevTools is required for every planned UI CUJ, P0 through P2. Not required for a pure SQL review or a diff-only fast path. Figma only if a design link exists and a visual assertion is in scope. Gmail only if transactional email content or delivery is in scope.
 
