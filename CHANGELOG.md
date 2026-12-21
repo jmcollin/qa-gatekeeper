@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21
+
+- GitHub reads in forms that exit 0. `gh pr checks` exits 1 when a check failed and 8 while one is pending, and `gh pr view <branch>` exits 1 when the branch has no PR: a shell tool reports these as command errors, although they are answers. `SKILL.md` now names `gh pr checks <num> --json name,bucket,link` (exit 0 on failing or pending checks, the result is in `bucket`; exit 1 with `no checks reported` only when the PR has no check, read as CI `NOT RUN`) and, for a branch, `gh pr list --head <branch> --state all --json number,state,url` (`[]` when there is no PR; the `OPEN` entry is used, the user is asked when there is none or several).
+
 ## 2026-12-11
 
 - CUJ agent cost. Measured on the last two gates (11 CUJ agents, `~/.claude/tools/token-audit/cuj-audit.js`): 12 model calls per agent, a 36k-token base context, a 62k peak, about 158k input-equivalent tokens each, split 46 % cache writes, 38 % cache reads, 16 % output; snapshots are about 8 % of what scripts return. To check on the next gate with `node cuj-audit.js --last 1`, against that baseline and with the same model.
